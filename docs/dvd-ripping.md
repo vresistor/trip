@@ -11,7 +11,7 @@
 - It all works on Windows, macOS and Linux.
 
 **Decided by the owner (28 November):**
-- **libdvdcss is bundled** on all three OSes.
+- ~~libdvdcss is bundled on all three OSes.~~ **Reversed 29 November 2026: Trip ships nothing that decrypts.** libdvdcss and MakeMKV are each an explained step the user takes; sections 2 and 8 are being rewritten to match.
 - Users install nothing extra for DVDs. MakeMKV stays the one exception.
 
 Section 2 sets out what that decision means.
@@ -491,7 +491,7 @@ D0 can start now. D1 is small: ffmpeg is already there.
 
 ## Decisions for the owner
 
-**Settled:** libdvdcss is bundled on every OS (owner, 28 November). One Video disc tile tells DVD from Blu-ray. MakeMKV's OK is asked on that tile when a Blu-ray goes in, and remembered app-wide.
+**Settled:** Trip ships nothing that decrypts (owner, 29 November, reversing 28 November's bundling). One Video disc tile tells DVD from Blu-ray. MakeMKV's OK is asked on that tile when a Blu-ray goes in, and remembered app-wide.
 
 **D-1. Windows signing, now that libdvdcss is in the build.**
 - **Recommended:** ask SignPath before 0.1.0, saying plainly that it contains libdvdcss.

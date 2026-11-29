@@ -135,12 +135,26 @@ jobs:
             exit 1
           fi
 
+      # Trip ships nothing that decrypts. BtbN's ffmpeg links libdvdcss
+      # statically (no file to find above), so look for its own messages.
+      # Until ffmpeg is built here without it, the bundle isn't published.
+      - name: Check the bundle can't decrypt DVDs
+        id: nodecrypt
+        run: |
+          if strings target/flatpak/tools/ffmpeg | grep -q 'Error cracking CSS key'; then
+            echo "::warning::The bundled ffmpeg has libdvdcss in it, so the bundle isn't uploaded. See docs/dvd-ripping.md."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # The bundled tools are GPL; PROVENANCE.txt says which source
       # each came from, so it goes beside the bundle.
       - name: Put the provenance beside the bundle
         run: cp target/flatpak/tools/PROVENANCE.txt dist/tools-provenance.txt
 
       - name: Upload the bundle
+        if: steps.nodecrypt.outputs.ok == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trip-flatpak

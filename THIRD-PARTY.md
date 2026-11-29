@@ -54,12 +54,15 @@ decrypts CSS-protected DVDs. BtbN's build links all three statically, so
 runs its key recovery on an encrypted disc. An earlier version of this file
 said libdvdcss wasn't shipped; that was wrong.
 
-Trip ships libdvdcss on purpose, so DVDs rip with nothing extra to install,
-as VLC does (Flathub's `org.videolan.VLC` builds it in). Its source is part
-of the corresponding source above: BtbN's build scripts pin it, and each
-release's source archive will include its tarball. See
-[`docs/dvd-ripping.md`](docs/dvd-ripping.md) for the plan to build it
-ourselves on every OS.
+**Trip doesn't distribute libdvdcss.** Distributing software that decrypts
+copy protection is what CDPA s.296ZB and DMCA §1201 address, so the plan is
+for ffmpeg to be built by this project with libdvdread and libdvdnav (DVD
+structure) but without libdvdcss. Encrypted DVDs then need libdvdcss the user
+installs themselves, or MakeMKV; the app explains how. Until that build
+lands, CI doesn't publish the bundle (`Check the bundle can't decrypt DVDs`
+in `.github/workflows/build.yml`), and the 68 earlier CI bundles were
+deleted on 29 November 2026. No release has been made. See
+[`docs/dvd-ripping.md`](docs/dvd-ripping.md).
 
 ## cyanrip: corresponding source
 
